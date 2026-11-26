@@ -1,0 +1,53 @@
+@host = http://localhost:8000
+@json = application/json
+
+### Estado
+GET {{host}}/health
+
+### Crear item
+POST {{host}}/items
+Content-Type: {{json}}
+
+{ "nombre": "Tornillo", "cantidad": 10 }
+
+### Crear repetido (409)
+POST {{host}}/items
+Content-Type: {{json}}
+
+{ "nombre": "tornillo", "cantidad": 3 }
+
+### Crear inválido (400)
+POST {{host}}/items
+Content-Type: {{json}}
+
+{ "nombre": "", "cantidad": -1 }
+
+### Listar
+GET {{host}}/items
+
+### Listar filtrando
+GET {{host}}/items?nombre=torn
+
+### Ver uno
+GET {{host}}/items/1
+
+### Ver inexistente (404)
+GET {{host}}/items/99
+
+### Id inválido (400)
+GET {{host}}/items/abc
+
+### Modificar
+PUT {{host}}/items/1
+Content-Type: {{json}}
+
+{ "cantidad": 25 }
+
+### Modificar sin campos (400)
+PUT {{host}}/items/1
+Content-Type: {{json}}
+
+{}
+
+### Eliminar
+DELETE {{host}}/items/1
